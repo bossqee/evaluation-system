@@ -1,0 +1,69 @@
+<mxfile host="app.diagrams.net" modified="2026-12-04T11:00:00.000Z" agent="PES-Generator" version="24.7.17" type="device">
+  <diagram id="usecase-overview" name="1.5 System Flow &amp; Use Case Overview">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sys" value="ระบบประเมินบุคลากร (Personnel Evaluation System - PES)" style="swimlane;startSize=30;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="250" y="30" width="660" height="720" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_login" value="เข้าสู่ระบบ / เปลี่ยนรหัสผ่าน (JWT)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf" vertex="1" parent="sys">
+          <mxGeometry x="210" y="50" width="240" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_hr1" value="จัดการรอบการประเมิน (เปิด-ปิด)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366" vertex="1" parent="sys">
+          <mxGeometry x="60" y="120" width="240" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_hr2" value="จัดการหัวข้อและตัวชี้วัด (1-4 / มี-ไม่มี)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366" vertex="1" parent="sys">
+          <mxGeometry x="60" y="180" width="240" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_hr3" value="จัดการบุคลากร / Reset Password / มอบหมายกรรมการ" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366" vertex="1" parent="sys">
+          <mxGeometry x="60" y="240" width="260" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_hr4" value="ติดตามผล / Dashboard / Backup &amp; Restore" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366" vertex="1" parent="sys">
+          <mxGeometry x="60" y="305" width="260" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_ev1" value="ลงทะเบียน / แก้ไขข้อมูลส่วนตัว" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656" vertex="1" parent="sys">
+          <mxGeometry x="350" y="380" width="250" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_ev2" value="เพิ่มรายละเอียดหลายรายการ &amp; แนบไฟล์/URL" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656" vertex="1" parent="sys">
+          <mxGeometry x="350" y="440" width="250" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_ev3" value="ประเมินตนเอง / ดูความก้าวหน้า / Export PDF" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656" vertex="1" parent="sys">
+          <mxGeometry x="350" y="505" width="250" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_cm1" value="ตรวจรายละเอียด หลักฐาน และผลประเมินตนเอง" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6" vertex="1" parent="sys">
+          <mxGeometry x="60" y="575" width="260" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_cm2" value="ให้คะแนน / บันทึกร่าง / ลงนาม / ยืนยันส่งผล" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6" vertex="1" parent="sys">
+          <mxGeometry x="60" y="640" width="260" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Actors -->
+        <mxCell id="act_hr" value="ฝ่ายบุคลากร&#xa;(Admin)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fillColor=#d5e8d4;strokeColor=#82b366" vertex="1" parent="1">
+          <mxGeometry x="80" y="200" width="40" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="act_cm" value="กรรมการผู้ประเมิน&#xa;(Evaluator)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fillColor=#e1d5e7;strokeColor=#9673a6" vertex="1" parent="1">
+          <mxGeometry x="80" y="560" width="40" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="act_ev" value="ผู้รับการประเมิน&#xa;(Evaluatee)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fillColor=#fff2cc;strokeColor=#d6b656" vertex="1" parent="1">
+          <mxGeometry x="1020" y="420" width="40" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="l1" edge="1" parent="1" source="act_hr" target="uc_login"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="l2" edge="1" parent="1" source="act_hr" target="uc_hr1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="l3" edge="1" parent="1" source="act_hr" target="uc_hr2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="l4" edge="1" parent="1" source="act_hr" target="uc_hr3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="l5" edge="1" parent="1" source="act_hr" target="uc_hr4"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="l6" edge="1" parent="1" source="act_ev" target="uc_login"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="l7" edge="1" parent="1" source="act_ev" target="uc_ev1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="l8" edge="1" parent="1" source="act_ev" target="uc_ev2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="l9" edge="1" parent="1" source="act_ev" target="uc_ev3"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="l10" edge="1" parent="1" source="act_cm" target="uc_login"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="l11" edge="1" parent="1" source="act_cm" target="uc_cm1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="l12" edge="1" parent="1" source="act_cm" target="uc_cm2"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

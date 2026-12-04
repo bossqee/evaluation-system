@@ -1,0 +1,46 @@
+<mxfile host="app.diagrams.net" modified="2026-12-04T11:00:00.000Z" agent="PES-Generator" version="24.7.17" type="device">
+  <diagram id="flow-evaluator" name="1.4 Evaluator Process Flow">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="s" value="เริ่มต้น (กรรมการผู้ประเมิน)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="430" y="20" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="c1" value="1. แสดงรายชื่อผู้รับการประเมินที่ได้รับมอบหมาย" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf" vertex="1" parent="1">
+          <mxGeometry x="360" y="95" width="340" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" value="2. ตรวจสอบหัวข้อ ตัวชี้วัด รายละเอียด หลักฐาน&#xa;และคะแนนประเมินตนเองของผู้รับการประเมิน" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf" vertex="1" parent="1">
+          <mxGeometry x="360" y="170" width="340" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" value="3. ให้คะแนนตามตัวชี้วัด (1-4 หรือ มี/ไม่มี)&#xa;และบันทึกความคิดเห็นสรุปภาพรวม" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656" vertex="1" parent="1">
+          <mxGeometry x="360" y="255" width="340" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="4. บันทึกร่าง (Draft) / แก้ไขข้อมูลร่าง&#xa;ตรวจสอบตารางผลลัพธ์และสรุปภาพรวม" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6" vertex="1" parent="1">
+          <mxGeometry x="360" y="340" width="340" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" value="5. ลงนามการประเมินโดยแนบลายเซ็น&#xa;(วาดบน Canvas หรืออัปโหลดรูปภาพ)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656" vertex="1" parent="1">
+          <mxGeometry x="360" y="425" width="340" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" value="ครบทุกตัวชี้วัด +&#xa;มีลายเซ็น?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="450" y="510" width="160" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" value="6. ยืนยันและส่งผลการประเมิน (Submit)&#xa;ล็อกข้อมูลและบันทึก timestamp" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366" vertex="1" parent="1">
+          <mxGeometry x="360" y="610" width="340" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="end" value="สิ้นสุด" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="470" y="695" width="120" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="s" target="c1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="c1" target="c2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="c2" target="c3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="c3" target="c4"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="c4" target="c5"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="c5" target="c6"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e7" value="ไม่ครบ" edge="1" parent="1" source="c6" target="c3"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="250" y="545" /><mxPoint x="250" y="282" /></Array></mxGeometry></mxCell>
+        <mxCell id="e8" value="ครบถ้วน" edge="1" parent="1" source="c6" target="c7"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="c7" target="end"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

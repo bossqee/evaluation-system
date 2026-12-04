@@ -1,0 +1,63 @@
+<mxfile host="app.diagrams.net" modified="2026-12-04T11:00:00.000Z" agent="PES-Generator" version="24.7.17" type="device">
+  <diagram id="flow-login" name="1.1 Login Flow">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n1" value="เริ่มต้น (Start)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="440" y="30" width="140" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" value="เปิดหน้าจอเข้าสู่ระบบ (Login Screen)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf" vertex="1" parent="1">
+          <mxGeometry x="400" y="110" width="220" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" value="กรอก Email และ Password" style="shape=parallelogram;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656" vertex="1" parent="1">
+          <mxGeometry x="395" y="190" width="230" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="n4" value="POST /api/auth/login&#xa;ตรวจสอบ Email + bcrypt + Status" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf" vertex="1" parent="1">
+          <mxGeometry x="390" y="270" width="240" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n5" value="ข้อมูลถูกต้อง?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="435" y="360" width="150" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="n5_err" value="แสดง Error 401/403&#xa;แจ้งเตือนผู้ใช้" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450" vertex="1" parent="1">
+          <mxGeometry x="150" y="370" width="190" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="n6" value="สร้าง JWT Token (Signing)&#xa;ตรวจสอบ must_change_password" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf" vertex="1" parent="1">
+          <mxGeometry x="390" y="460" width="240" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="n7" value="ต้องเปลี่ยนรหัส&#xa;ครั้งแรก?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="435" y="545" width="150" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="n7_chg" value="บังคับเปลี่ยนรหัสผ่าน&#xa;(/change-password)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656" vertex="1" parent="1">
+          <mxGeometry x="140" y="555" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="n8" value="แยกเส้นทางตาม Role (RBAC)" style="rhombus;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="425" y="645" width="170" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="r_admin" value="งานบุคลากร (Admin)&#xa;Dashboard / จัดการระบบ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366" vertex="1" parent="1">
+          <mxGeometry x="140" y="745" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="r_evale" value="ผู้รับการประเมิน (Evaluatee)&#xa;บันทึกข้อมูล / แนบหลักฐาน" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366" vertex="1" parent="1">
+          <mxGeometry x="410" y="745" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="r_evalr" value="กรรมการผู้ประเมิน (Evaluator)&#xa;ประเมิน / ลงนาม / ส่งผล" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366" vertex="1" parent="1">
+          <mxGeometry x="680" y="745" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="n1" target="n2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="n2" target="n3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="n3" target="n4"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="n4" target="n5"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5" value="ไม่ถูกต้อง" edge="1" parent="1" source="n5" target="n5_err"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5b" edge="1" parent="1" source="n5_err" target="n3"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="245" y="215" /></Array></mxGeometry></mxCell>
+        <mxCell id="e6" value="ถูกต้อง" edge="1" parent="1" source="n5" target="n6"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="n6" target="n7"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e8" value="ใช่ (1)" edge="1" parent="1" source="n7" target="n7_chg"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e8b" value="สำเร็จ" edge="1" parent="1" source="n7_chg" target="n8"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="240" y="680" /></Array></mxGeometry></mxCell>
+        <mxCell id="e9" value="ไม่ใช่ (0)" edge="1" parent="1" source="n7" target="n8"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e10" value="admin" edge="1" parent="1" source="n8" target="r_admin"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e11" value="evaluatee" edge="1" parent="1" source="n8" target="r_evale"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e12" value="evaluator" edge="1" parent="1" source="n8" target="r_evalr"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

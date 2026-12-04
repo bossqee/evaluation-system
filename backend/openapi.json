@@ -1,0 +1,437 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Personnel Evaluation System (PES) API",
+    "version": "2.0.0",
+    "description": "RESTful API สำหรับระบบประเมินบุคลากร (ระดับ ปวช.) รองรับ JWT Authentication, RBAC (admin/evaluator/evaluatee), File Upload/Download และ Backup/Restore"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:7000"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "ตรวจสอบสถานะเซิร์ฟเวอร์",
+        "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "summary": "เข้าสู่ระบบด้วย Email และ Password (คืนค่า JWT Token)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["email", "password"],
+                "properties": {
+                  "email": { "type": "string" },
+                  "password": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "เข้าสู่ระบบสำเร็จ" },
+          "400": { "description": "ข้อมูลไม่ครบ" },
+          "401": { "description": "อีเมลหรือรหัสผ่านไม่ถูกต้อง" }
+        }
+      }
+    },
+    "/api/auth/register": {
+      "post": {
+        "summary": "ลงทะเบียนผู้รับการประเมินใหม่",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["name_th", "email", "password"],
+                "properties": {
+                  "name_th": { "type": "string" },
+                  "email": { "type": "string" },
+                  "password": { "type": "string" },
+                  "department_id": { "type": "integer" },
+                  "org_group_id": { "type": "integer" },
+                  "position": { "type": "string" },
+                  "phone": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "ลงทะเบียนสำเร็จ" },
+          "400": { "description": "ข้อมูลไม่ถูกต้อง" },
+          "409": { "description": "อีเมลซ้ำในระบบ" }
+        }
+      }
+    },
+    "/api/auth/me": {
+      "get": {
+        "summary": "ดึงข้อมูลผู้ใช้ปัจจุบัน",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "OK" }, "401": { "description": "Unauthorized" } }
+      }
+    },
+    "/api/auth/profile": {
+      "put": {
+        "summary": "แก้ไขข้อมูลส่วนตัวเบื้องต้น",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Updated" }, "401": { "description": "Unauthorized" } }
+      }
+    },
+    "/api/auth/change-password": {
+      "post": {
+        "summary": "เปลี่ยนรหัสผ่าน (และปลดล็อก must_change_password)",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "OK" }, "400": { "description": "Invalid password" } }
+      }
+    },
+    "/api/meta/departments": {
+      "get": {
+        "summary": "ดึงรายการแผนกวิชาและฝ่ายงาน",
+        "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/api/meta/evidence-types": {
+      "get": {
+        "summary": "ดึงประเภทหลักฐานประกอบการประเมิน",
+        "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/api/meta/scale-levels": {
+      "get": {
+        "summary": "ดึงคำอธิบายเกณฑ์ระดับคะแนน 1-4",
+        "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/api/users": {
+      "get": {
+        "summary": "แสดงรายชื่อผู้ใช้ (กรองตาม role, department_id, search)",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "name": "role", "in": "query", "schema": { "type": "string" } },
+          { "name": "department_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "search", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "OK" } }
+      },
+      "post": {
+        "summary": "เพิ่มข้อมูลผู้รับการประเมิน / กรรมการผู้ประเมิน (admin)",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "201": { "description": "Created" }, "403": { "description": "Forbidden" }, "409": { "description": "Conflict" } }
+      }
+    },
+    "/api/users/{id}": {
+      "get": {
+        "summary": "ดึงข้อมูลผู้ใช้รายบุคคล",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "OK" }, "404": { "description": "Not Found" } }
+      },
+      "put": {
+        "summary": "แก้ไขข้อมูลผู้ใช้",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Updated" } }
+      },
+      "delete": {
+        "summary": "ลบผู้ใช้ (admin)",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Deleted" } }
+      }
+    },
+    "/api/users/{id}/reset-password": {
+      "post": {
+        "summary": "คืนค่ารหัสผ่าน (Reset Password) และบังคับเปลี่ยนรหัสผ่านเมื่อเข้าใช้งานใหม่ (admin)",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Reset OK" } }
+      }
+    },
+    "/api/periods": {
+      "get": {
+        "summary": "แสดงรายการรอบการประเมิน",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "OK" } }
+      },
+      "post": {
+        "summary": "สร้างรอบการประเมิน (กำหนดวันเริ่ม-สิ้นสุด เปิด-ปิดระบบ)",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "201": { "description": "Created" } }
+      }
+    },
+    "/api/periods/active": {
+      "get": {
+        "summary": "ดึงรอบการประเมินที่เปิดใช้งานปัจจุบัน",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/api/periods/{id}": {
+      "put": {
+        "summary": "แก้ไข/เปิด-ปิดรอบการประเมิน",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Updated" } }
+      },
+      "delete": {
+        "summary": "ลบรอบการประเมิน",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Deleted" } }
+      }
+    },
+    "/api/topics": {
+      "get": {
+        "summary": "แสดงหัวข้อการประเมิน (รองรับ ?includeIndicators=true)",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "includeIndicators", "in": "query", "schema": { "type": "boolean" } }],
+        "responses": { "200": { "description": "OK" } }
+      },
+      "post": {
+        "summary": "เพิ่มหัวข้อการประเมิน (admin)",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "201": { "description": "Created" } }
+      }
+    },
+    "/api/topics/{id}": {
+      "put": {
+        "summary": "แก้ไขหัวข้อการประเมิน",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Updated" } }
+      },
+      "delete": {
+        "summary": "ลบหัวข้อการประเมิน",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Deleted" } }
+      }
+    },
+    "/api/indicators": {
+      "get": {
+        "summary": "แสดงรายการตัวชี้วัด",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "topic_id", "in": "query", "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "OK" } }
+      },
+      "post": {
+        "summary": "เพิ่มตัวชี้วัดใหม่ (score_1_4 / yes_no / file_url)",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "201": { "description": "Created" } }
+      }
+    },
+    "/api/indicators/{id}": {
+      "put": {
+        "summary": "แก้ไขตัวชี้วัด",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Updated" } }
+      },
+      "delete": {
+        "summary": "ลบตัวชี้วัด",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Deleted" } }
+      }
+    },
+    "/api/assignments": {
+      "get": {
+        "summary": "ดึงรายการมอบหมายกรรมการ (กำหนดบทบาท chair / member)",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "OK" } }
+      },
+      "post": {
+        "summary": "มอบหมายกรรมการให้ผู้รับการประเมิน (admin)",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "201": { "description": "Created" }, "409": { "description": "Duplicate" } }
+      }
+    },
+    "/api/assignments/{id}": {
+      "put": {
+        "summary": "แก้ไขบทบาทกรรมการหรือสถานะการมอบหมาย",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Updated" } }
+      },
+      "delete": {
+        "summary": "ยกเลิกการมอบหมายกรรมการ",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Deleted" } }
+      }
+    },
+    "/api/evaluatee/workspace": {
+      "get": {
+        "summary": "ดึงข้อมูลพื้นที่ทำงานผู้รับการประเมิน (หัวข้อ, ตัวชี้วัด, รายละเอียดหลายรายการ, หลักฐาน, ผลประเมินตนเอง, ความคิดเห็นกรรมการ)",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/api/evaluatee/details": {
+      "post": {
+        "summary": "เพิ่มรายละเอียดประกอบการประเมินในแต่ละตัวชี้วัด (เพิ่มได้หลายรายการ)",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "201": { "description": "Created" } }
+      }
+    },
+    "/api/evaluatee/details/{id}": {
+      "put": {
+        "summary": "แก้ไขรายละเอียดประกอบการประเมิน",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Updated" } }
+      },
+      "delete": {
+        "summary": "ลบรายละเอียดประกอบการประเมิน",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Deleted" } }
+      }
+    },
+    "/api/evaluatee/evidences/file": {
+      "post": {
+        "summary": "อัปโหลดไฟล์หลักฐานประกอบการประเมิน (PDF, รูปภาพ, Office, ZIP)",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "201": { "description": "Uploaded" } }
+      }
+    },
+    "/api/evaluatee/evidences/url": {
+      "post": {
+        "summary": "แนบลิงก์หลักฐาน (URL)",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "201": { "description": "Attached" } }
+      }
+    },
+    "/api/evaluatee/evidences/{id}": {
+      "delete": {
+        "summary": "ลบไฟล์หรือลิงก์หลักฐาน",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Deleted" } }
+      }
+    },
+    "/api/evidences/{id}/download": {
+      "get": {
+        "summary": "ดาวน์โหลดไฟล์หลักฐาน (ตรวจสอบสิทธิ์ RBAC)",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "File stream" }, "403": { "description": "Forbidden" } }
+      }
+    },
+    "/api/evaluatee/self-evaluations/{indicatorId}": {
+      "put": {
+        "summary": "บันทึกหรือแก้ไขคะแนนประเมินตนเองในตัวชี้วัด",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "indicatorId", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Saved" } }
+      }
+    },
+    "/api/evaluator/assignments": {
+      "get": {
+        "summary": "ดึงรายชื่อผู้รับการประเมินที่กรรมการได้รับมอบหมาย",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/api/evaluator/assignments/{assignmentId}": {
+      "get": {
+        "summary": "ดึงข้อมูลรายละเอียด หลักฐาน และคะแนนประเมินตนเองของผู้รับการประเมิน",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "assignmentId", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/api/evaluator/assignments/{assignmentId}/draft": {
+      "put": {
+        "summary": "บันทึกร่างคะแนนตามตัวชี้วัดและความคิดเห็นสรุปภาพรวม",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "assignmentId", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Saved Draft" } }
+      }
+    },
+    "/api/evaluator/assignments/{assignmentId}/signature": {
+      "post": {
+        "summary": "ลงนามการประเมินโดยแนบลายเซ็น (รองรับไฟล์รูปภาพหรือ Canvas Base64)",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "assignmentId", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Signature Saved" } }
+      }
+    },
+    "/api/evaluator/assignments/{assignmentId}/submit": {
+      "post": {
+        "summary": "ยืนยันและส่งผลการประเมินอย่างเป็นทางการ",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "assignmentId", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Submitted" }, "400": { "description": "Incomplete scores or missing signature" } }
+      }
+    },
+    "/api/reports/dashboard": {
+      "get": {
+        "summary": "ดึงสถิติภาพรวม Dashboard",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/api/reports/committee-summary": {
+      "get": {
+        "summary": "ติดตามสถานะและสรุปผลประเมินรายกรรมการ/รายบุคคล (admin)",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/api/reports/evaluatee-progress": {
+      "get": {
+        "summary": "แสดงค่าร้อยละการบันทึกข้อมูลตามตัวชี้วัดของผู้รับการประเมิน (admin)",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/api/reports/individual/{evaluateeId}": {
+      "get": {
+        "summary": "รายงานผลการประเมินรายบุคคล",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "evaluateeId", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/api/reports/export/csv": {
+      "get": {
+        "summary": "ส่งออกรายงานผลการประเมินเป็นไฟล์ CSV",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "CSV File" } }
+      }
+    },
+    "/api/backup/export": {
+      "get": {
+        "summary": "สำรองข้อมูลทั้งระบบเป็นไฟล์ JSON (admin)",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "JSON Backup File" } }
+      }
+    },
+    "/api/backup/restore": {
+      "post": {
+        "summary": "กู้คืนข้อมูลจากไฟล์สำรอง JSON (admin)",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Restored" } }
+      }
+    }
+  }
+}

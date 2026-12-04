@@ -1,0 +1,79 @@
+<mxfile host="app.diagrams.net" modified="2026-12-04T11:00:00.000Z" agent="PES-Generator" version="24.7.17" type="device">
+  <diagram id="er-diagram" name="2.1 ER Diagram (Database Design)">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="950" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t_users" value="users&#xa;----------------&#xa;PK id: BIGINT UNSIGNED&#xa;UQ email: VARCHAR(255)&#xa;password_hash: VARCHAR(255)&#xa;name_th: VARCHAR(255)&#xa;role: ENUM('admin','evaluator','evaluatee')&#xa;status: ENUM('active','disabled')&#xa;FK department_id: INT&#xa;FK org_group_id: INT&#xa;position: VARCHAR(150)&#xa;phone: VARCHAR(30)&#xa;must_change_password: TINYINT(1)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#dae8fc;strokeColor=#6c8ebf" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="260" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="t_dept" value="departments&#xa;----------------&#xa;PK id: INT&#xa;UQ code: VARCHAR(20)&#xa;name_th: VARCHAR(255)&#xa;FK category_id: INT&#xa;FK org_group_id: INT" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#f5f5f5;strokeColor=#666666" vertex="1" parent="1">
+          <mxGeometry x="40" y="310" width="220" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="t_period" value="evaluation_periods&#xa;----------------&#xa;PK id: BIGINT UNSIGNED&#xa;UQ code: VARCHAR(30)&#xa;name_th: VARCHAR(255)&#xa;buddhist_year: INT&#xa;start_date: DATE&#xa;end_date: DATE&#xa;is_active: TINYINT(1)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#d5e8d4;strokeColor=#82b366" vertex="1" parent="1">
+          <mxGeometry x="380" y="40" width="230" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="t_topics" value="evaluation_topics&#xa;----------------&#xa;PK id: BIGINT UNSIGNED&#xa;UQ code: VARCHAR(30)&#xa;title_th: VARCHAR(255)&#xa;description: TEXT&#xa;weight: DECIMAL(5,2)&#xa;active: TINYINT(1)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#d5e8d4;strokeColor=#82b366" vertex="1" parent="1">
+          <mxGeometry x="700" y="40" width="220" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="t_ind" value="indicators&#xa;----------------&#xa;PK id: BIGINT UNSIGNED&#xa;FK topic_id: BIGINT UNSIGNED&#xa;UQ code: VARCHAR(40)&#xa;name_th: VARCHAR(255)&#xa;type: ENUM('score_1_4','yes_no','file_url')&#xa;weight: DECIMAL(5,2)&#xa;min_score: TINYINT&#xa;max_score: TINYINT&#xa;evidence_requirement: VARCHAR(255)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#d5e8d4;strokeColor=#82b366" vertex="1" parent="1">
+          <mxGeometry x="990" y="40" width="260" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="t_asg" value="assignments&#xa;----------------&#xa;PK id: BIGINT UNSIGNED&#xa;FK period_id: BIGINT UNSIGNED&#xa;FK evaluator_id: BIGINT UNSIGNED&#xa;FK evaluatee_id: BIGINT UNSIGNED&#xa;FK dept_id: INT&#xa;committee_role: ENUM('chair','member')&#xa;status: ENUM('not_started','draft','submitted')&#xa;overall_comment: TEXT&#xa;signature_path: VARCHAR(1024)&#xa;submitted_at: TIMESTAMP" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#fff2cc;strokeColor=#d6b656" vertex="1" parent="1">
+          <mxGeometry x="350" y="250" width="280" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="t_det" value="evaluatee_details&#xa;----------------&#xa;PK id: BIGINT UNSIGNED&#xa;FK period_id: BIGINT UNSIGNED&#xa;FK evaluatee_id: BIGINT UNSIGNED&#xa;FK indicator_id: BIGINT UNSIGNED&#xa;title: VARCHAR(255)&#xa;description: TEXT&#xa;work_date: DATE" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#e1d5e7;strokeColor=#9673a6" vertex="1" parent="1">
+          <mxGeometry x="700" y="260" width="240" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="t_self" value="self_evaluations&#xa;----------------&#xa;PK id: BIGINT UNSIGNED&#xa;FK period_id: BIGINT UNSIGNED&#xa;FK evaluatee_id: BIGINT UNSIGNED&#xa;FK topic_id: BIGINT UNSIGNED&#xa;FK indicator_id: BIGINT UNSIGNED&#xa;score: DECIMAL(5,2)&#xa;value_yes_no: TINYINT(1)&#xa;note: TEXT" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#e1d5e7;strokeColor=#9673a6" vertex="1" parent="1">
+          <mxGeometry x="1000" y="260" width="250" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="t_res" value="evaluation_results&#xa;----------------&#xa;PK id: BIGINT UNSIGNED&#xa;FK period_id, evaluatee_id, evaluator_id&#xa;FK topic_id, indicator_id&#xa;score: DECIMAL(5,2)&#xa;value_yes_no: TINYINT(1)&#xa;notes: TEXT&#xa;status: ENUM('draft','submitted')" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#fff2cc;strokeColor=#d6b656" vertex="1" parent="1">
+          <mxGeometry x="350" y="510" width="280" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="t_att" value="attachments&#xa;----------------&#xa;PK id: BIGINT UNSIGNED&#xa;FK period_id, evaluatee_id, indicator_id&#xa;FK detail_id, evidence_type_id&#xa;source_type: ENUM('file','url')&#xa;file_name: VARCHAR(255)&#xa;storage_path: VARCHAR(1024)&#xa;external_url: VARCHAR(1024)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#e1d5e7;strokeColor=#9673a6" vertex="1" parent="1">
+          <mxGeometry x="700" y="510" width="260" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="r1" value="1:N" edge="1" parent="1" source="t_dept" target="t_users"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r2" value="1:N" edge="1" parent="1" source="t_topics" target="t_ind"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r3" value="1:N" edge="1" parent="1" source="t_period" target="t_asg"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r4" value="1:N" edge="1" parent="1" source="t_users" target="t_asg"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r5" value="1:N" edge="1" parent="1" source="t_users" target="t_res"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r6" value="1:N" edge="1" parent="1" source="t_ind" target="t_self"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r7" value="1:N" edge="1" parent="1" source="t_ind" target="t_det"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r8" value="1:N" edge="1" parent="1" source="t_det" target="t_att"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="class-diagram" name="2.4 Class Diagram">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c_user" value="User&#xa;----------------&#xa;- id: number&#xa;- email: string&#xa;- name_th: string&#xa;- role: Role&#xa;- must_change_password: boolean&#xa;----------------&#xa;+ login(email, password): JWT&#xa;+ changePassword(oldPw, newPw): User&#xa;+ updateProfile(data): User" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#dae8fc;strokeColor=#6c8ebf" vertex="1" parent="1">
+          <mxGeometry x="60" y="60" width="260" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="c_period" value="EvaluationPeriod&#xa;----------------&#xa;- id: number&#xa;- code: string&#xa;- buddhist_year: number&#xa;- start_date: Date&#xa;- end_date: Date&#xa;- is_active: boolean&#xa;----------------&#xa;+ isOpen(): boolean&#xa;+ toggleActive(): void" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#d5e8d4;strokeColor=#82b366" vertex="1" parent="1">
+          <mxGeometry x="400" y="60" width="240" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="c_topic" value="EvaluationTopic&#xa;----------------&#xa;- id: number&#xa;- code: string&#xa;- title_th: string&#xa;- weight: number&#xa;----------------&#xa;+ getIndicators(): Indicator[]" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#d5e8d4;strokeColor=#82b366" vertex="1" parent="1">
+          <mxGeometry x="720" y="60" width="230" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ind" value="Indicator&#xa;----------------&#xa;- id: number&#xa;- topic_id: number&#xa;- code: string&#xa;- type: score_1_4 | yes_no | file_url&#xa;- weight: number&#xa;----------------&#xa;+ calculateScore(result): ScoreSummary" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#d5e8d4;strokeColor=#82b366" vertex="1" parent="1">
+          <mxGeometry x="720" y="260" width="250" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="c_asg" value="Assignment&#xa;----------------&#xa;- id: number&#xa;- period_id: number&#xa;- evaluator_id: number&#xa;- evaluatee_id: number&#xa;- committee_role: chair | member&#xa;- status: not_started | draft | submitted&#xa;- signature_path: string&#xa;----------------&#xa;+ saveDraft(results, comment): void&#xa;+ attachSignature(img): void&#xa;+ submit(): void" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#fff2cc;strokeColor=#d6b656" vertex="1" parent="1">
+          <mxGeometry x="380" y="300" width="270" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="c_det" value="EvaluateeDetail &amp; Attachment&#xa;----------------&#xa;- id: number&#xa;- indicator_id: number&#xa;- title: string&#xa;- source_type: file | url&#xa;----------------&#xa;+ uploadFile(file): Attachment&#xa;+ attachUrl(url): Attachment" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#e1d5e7;strokeColor=#9673a6" vertex="1" parent="1">
+          <mxGeometry x="60" y="320" width="260" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="ce1" edge="1" parent="1" source="c_user" target="c_asg"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ce2" edge="1" parent="1" source="c_period" target="c_asg"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ce3" edge="1" parent="1" source="c_topic" target="c_ind"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ce4" edge="1" parent="1" source="c_user" target="c_det"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ce5" edge="1" parent="1" source="c_ind" target="c_asg"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
